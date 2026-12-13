@@ -1,0 +1,93 @@
+{
+  "slips": {
+    "2026-12-13": {
+      "date": "2026-12-13",
+      "picks": [
+        {
+          "id": "m_1t2mv0",
+          "competition": "Eredivisie",
+          "home": "FC Groningen",
+          "away": "Feyenoord",
+          "kickoff": "2026-12-13T13:30:00Z",
+          "home_xg": 1.79,
+          "away_xg": 3.26,
+          "dc_probabilities": {
+            "HOME": 0.1898,
+            "DRAW": 0.1419,
+            "AWAY": 0.6683
+          },
+          "data_games_home": 15,
+          "data_games_away": 15,
+          "outcome": "AWAY",
+          "selection": "Feyenoord",
+          "dc_probability": 0.6683,
+          "market_fair_probability": 0.4732,
+          "draw_probability": 0.1764,
+          "probability": 0.6,
+          "market_odds": 2.08,
+          "ev": 0.248,
+          "kelly_stake_pct": 0.05,
+          "h2h": {
+            "home": "FC Groningen",
+            "away": "Feyenoord",
+            "home_wins": 0,
+            "draws": 0,
+            "away_wins": 0,
+            "total_matches": 0,
+            "probabilities": null,
+            "home_unbeaten": 0,
+            "away_unbeaten": 0
+          }
+        },
+        {
+          "id": "m_1YxFYa",
+          "competition": "Championship",
+          "home": "Lincoln City",
+          "away": "Norwich City",
+          "kickoff": "2026-12-13T14:00:00Z",
+          "home_xg": 1.2,
+          "away_xg": 2.12,
+          "dc_probabilities": {
+            "HOME": 0.2098,
+            "DRAW": 0.2036,
+            "AWAY": 0.5865
+          },
+          "data_games_home": 20,
+          "data_games_away": 20,
+          "outcome": "AWAY",
+          "selection": "Norwich City",
+          "dc_probability": 0.5865,
+          "market_fair_probability": 0.4516,
+          "draw_probability": 0.2261,
+          "probability": 0.5393,
+          "market_odds": 2.18,
+          "ev": 0.1756,
+          "kelly_stake_pct": 0.0372,
+          "h2h": {
+            "home": "Lincoln City",
+            "away": "Norwich City",
+            "home_wins": 0,
+            "draws": 0,
+            "away_wins": 0,
+            "total_matches": 0,
+            "probabilities": null,
+            "home_unbeaten": 0,
+            "away_unbeaten": 0
+          }
+        }
+      ],
+      "total_odds": 4.53,
+      "estimated_all_win_probability": 0.3236,
+      "status": "PENDING",
+      "note": "Dixon-Coles + market-blended estimates via PitchAPI; singles recommended."
+    }
+  },
+  "stats": {
+    "settled_slips": 0,
+    "wins": 0,
+    "losses": 0
+  },
+  "daily_deliveries": {
+    "2026-12-13": "2026-12-13T08:13:07.194454+00:00"
+  }
+}
