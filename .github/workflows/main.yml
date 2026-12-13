@@ -1,0 +1,71 @@
+name: Daily Telegram football predictions
+
+on:
+  schedule:
+    # 09:00 Africa/Nairobi (UTC+3). Scheduled starts may be delayed.
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-football-predictions
+  cancel-in-progress: false
+
+jobs:
+  send-predictions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run offline checks
+        run: python -m unittest discover -s tests -p 'test_bot_*.py' -v
+      - name: Validate required secrets
+        shell: bash
+        run: |
+          missing=0
+          for name in TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID PITCHAPI_API_KEY ODDS_API_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing repository secret: $name"
+              missing=1
+            fi
+          done
+          exit "$missing"
+      - name: Restore prediction history
+        uses: actions/cache/restore@v4
+        with:
+          path: bets_history_pitchapi.json
+          key: football-history-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            football-history-v1-
+      - name: Generate predictions and send to Telegram
+        run: python bot.py
+      - name: Preserve history for the next run
+        if: ${{ always() && hashFiles('bets_history_pitchapi.json') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: bets_history_pitchapi.json
+          key: football-history-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Back up prediction history
+        if: ${{ always() && hashFiles('bets_history_pitchapi.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-history-${{ github.run_id }}-${{ github.run_attempt }}
+          path: bets_history_pitchapi.json
+          retention-days: 90
+          if-no-files-found: error
