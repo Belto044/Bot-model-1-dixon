@@ -34,7 +34,7 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Run offline checks
-        run: python -m unittest discover -s tests -p 'test_bot_*.py' -v
+        run: python -m unittest discover -s . -p 'test_bot_*.py' -v
       - name: Validate required secrets
         shell: bash
         run: |
