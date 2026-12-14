@@ -216,7 +216,7 @@ class DailyDeliveryTests(unittest.IsolatedAsyncioTestCase):
         self.sender.send_message.assert_not_awaited()
 
     def test_schedule_is_9_am_nairobi(self):
-        workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/daily-predictions.yml').read_text()
+       workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/main.yml').read_text()
         self.assertIn("cron: '0 6 * * *'", workflow)
         self.assertEqual(self.now.astimezone(bot.UTC).hour, 6)
 
